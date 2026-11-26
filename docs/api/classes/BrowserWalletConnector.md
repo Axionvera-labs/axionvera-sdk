@@ -6,7 +6,7 @@
 
 # Class: BrowserWalletConnector
 
-Defined in: [src/wallet/browserWalletConnector.ts:42](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/browserWalletConnector.ts#L42)
+Defined in: [src/wallet/browserWalletConnector.ts:42](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/browserWalletConnector.ts#L42)
 
 Interface for wallet implementations that can sign transactions.
 Implement this interface to integrate browser extension wallets (like Freighter) or use the provided connectors.
@@ -49,7 +49,7 @@ class CustomWalletConnector implements WalletConnector {
 
 > **getPublicKey**(): `Promise`\<`string`\>
 
-Defined in: [src/wallet/browserWalletConnector.ts:44](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/browserWalletConnector.ts#L44)
+Defined in: [src/wallet/browserWalletConnector.ts:44](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/browserWalletConnector.ts#L44)
 
 Gets the public key of the connected account.
 
@@ -76,7 +76,7 @@ console.log("Connected account:", publicKey);
 
 > **signTransaction**(`transactionXdr`, `networkPassphrase`): `Promise`\<`string`\>
 
-Defined in: [src/wallet/browserWalletConnector.ts:50](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/browserWalletConnector.ts#L50)
+Defined in: [src/wallet/browserWalletConnector.ts:50](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/browserWalletConnector.ts#L50)
 
 Signs a transaction XDR string using the wallet's private key.
 

@@ -8,7 +8,7 @@
 
 > **StellarClientOptions** = `object`
 
-Defined in: [src/client/stellarClient.ts:36](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L36)
+Defined in: [src/client/stellarClient.ts:36](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L36)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [src/client/stellarClient.ts:36](https://github.com/Listoncrypt/axio
 
 > `optional` **allowHttp?**: `boolean`
 
-Defined in: [src/client/stellarClient.ts:45](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L45)
+Defined in: [src/client/stellarClient.ts:45](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L45)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [src/client/stellarClient.ts:45](https://github.com/Listoncrypt/axio
 
 > `optional` **concurrencyConfig?**: `Partial`\<`ConcurrencyConfig`\>
 
-Defined in: [src/client/stellarClient.ts:41](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L41)
+Defined in: [src/client/stellarClient.ts:41](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L41)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [src/client/stellarClient.ts:41](https://github.com/Listoncrypt/axio
 
 > `optional` **logger?**: `Logger`
 
-Defined in: [src/client/stellarClient.ts:44](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L44)
+Defined in: [src/client/stellarClient.ts:44](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L44)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [src/client/stellarClient.ts:44](https://github.com/Listoncrypt/axio
 
 > `optional` **network?**: `AxionveraNetwork`
 
-Defined in: [src/client/stellarClient.ts:37](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L37)
+Defined in: [src/client/stellarClient.ts:37](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L37)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [src/client/stellarClient.ts:37](https://github.com/Listoncrypt/axio
 
 > `optional` **networkPassphrase?**: `string`
 
-Defined in: [src/client/stellarClient.ts:39](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L39)
+Defined in: [src/client/stellarClient.ts:39](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L39)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [src/client/stellarClient.ts:39](https://github.com/Listoncrypt/axio
 
 > `optional` **retryConfig?**: `Partial`\<`RetryConfig`\>
 
-Defined in: [src/client/stellarClient.ts:42](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L42)
+Defined in: [src/client/stellarClient.ts:42](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L42)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [src/client/stellarClient.ts:42](https://github.com/Listoncrypt/axio
 
 > `optional` **rpcClient?**: `rpc.Server`
 
-Defined in: [src/client/stellarClient.ts:40](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L40)
+Defined in: [src/client/stellarClient.ts:40](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L40)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [src/client/stellarClient.ts:40](https://github.com/Listoncrypt/axio
 
 > `optional` **rpcUrl?**: `string`
 
-Defined in: [src/client/stellarClient.ts:38](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L38)
+Defined in: [src/client/stellarClient.ts:38](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L38)
 
 ***
 
@@ -80,4 +80,4 @@ Defined in: [src/client/stellarClient.ts:38](https://github.com/Listoncrypt/axio
 
 > `optional` **webSocketConfig?**: `WebSocketConfig`
 
-Defined in: [src/client/stellarClient.ts:43](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L43)
+Defined in: [src/client/stellarClient.ts:43](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L43)

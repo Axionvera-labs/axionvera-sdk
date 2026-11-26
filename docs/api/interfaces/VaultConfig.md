@@ -6,7 +6,7 @@
 
 # Interface: VaultConfig
 
-Defined in: [src/contracts/vault.ts:5](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L5)
+Defined in: [src/contracts/vault.ts:5](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L5)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [src/contracts/vault.ts:5](https://github.com/Listoncrypt/axionvera-
 
 > **contractAddress**: `string`
 
-Defined in: [src/contracts/vault.ts:6](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L6)
+Defined in: [src/contracts/vault.ts:6](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L6)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [src/contracts/vault.ts:6](https://github.com/Listoncrypt/axionvera-
 
 > **provider**: `Provider` \| `Signer`
 
-Defined in: [src/contracts/vault.ts:7](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L7)
+Defined in: [src/contracts/vault.ts:7](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L7)

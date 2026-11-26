@@ -6,7 +6,7 @@
 
 # Class: StellarClient
 
-Defined in: [src/client/stellarClient.ts:68](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L68)
+Defined in: [src/client/stellarClient.ts:68](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L68)
 
 RPC gateway for interacting with Soroban networks.
 
@@ -28,7 +28,7 @@ const health = await client.getHealth();
 
 > **new StellarClient**(`options?`): `StellarClient`
 
-Defined in: [src/client/stellarClient.ts:122](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L122)
+Defined in: [src/client/stellarClient.ts:122](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L122)
 
 Creates a new StellarClient instance for interacting with Soroban RPC.
 
@@ -74,7 +74,7 @@ const highVolumeClient = new StellarClient({
 
 > `readonly` **concurrencyConfig**: `ConcurrencyConfig`
 
-Defined in: [src/client/stellarClient.ts:82](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L82)
+Defined in: [src/client/stellarClient.ts:82](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L82)
 
 The effective concurrency configuration after merging with defaults.
 
@@ -84,7 +84,7 @@ The effective concurrency configuration after merging with defaults.
 
 > `readonly` **concurrencyEnabled**: `boolean`
 
-Defined in: [src/client/stellarClient.ts:84](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L84)
+Defined in: [src/client/stellarClient.ts:84](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L84)
 
 Whether concurrency control is enabled.
 
@@ -94,7 +94,7 @@ Whether concurrency control is enabled.
 
 > `readonly` **httpClient**: `AxiosInstance`
 
-Defined in: [src/client/stellarClient.ts:78](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L78)
+Defined in: [src/client/stellarClient.ts:78](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L78)
 
 The HTTP client with retry interceptors.
 
@@ -104,7 +104,7 @@ The HTTP client with retry interceptors.
 
 > `readonly` **logger**: `Logger`
 
-Defined in: [src/client/stellarClient.ts:88](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L88)
+Defined in: [src/client/stellarClient.ts:88](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L88)
 
 Logger instance for debugging and monitoring.
 
@@ -114,7 +114,7 @@ Logger instance for debugging and monitoring.
 
 > `readonly` **network**: `AxionveraNetwork`
 
-Defined in: [src/client/stellarClient.ts:70](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L70)
+Defined in: [src/client/stellarClient.ts:70](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L70)
 
 The network this client is connected to.
 
@@ -124,7 +124,7 @@ The network this client is connected to.
 
 > `readonly` **networkPassphrase**: `string`
 
-Defined in: [src/client/stellarClient.ts:74](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L74)
+Defined in: [src/client/stellarClient.ts:74](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L74)
 
 The network passphrase for transaction signing.
 
@@ -134,7 +134,7 @@ The network passphrase for transaction signing.
 
 > `readonly` **retryConfig**: `Partial`\<`RetryConfig`\>
 
-Defined in: [src/client/stellarClient.ts:80](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L80)
+Defined in: [src/client/stellarClient.ts:80](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L80)
 
 The effective retry configuration after merging with defaults.
 
@@ -144,7 +144,7 @@ The effective retry configuration after merging with defaults.
 
 > `readonly` **rpc**: `RpcServer`
 
-Defined in: [src/client/stellarClient.ts:76](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L76)
+Defined in: [src/client/stellarClient.ts:76](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L76)
 
 The underlying RPC server instance.
 
@@ -154,7 +154,7 @@ The underlying RPC server instance.
 
 > `readonly` **rpcUrl**: `string`
 
-Defined in: [src/client/stellarClient.ts:72](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L72)
+Defined in: [src/client/stellarClient.ts:72](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L72)
 
 The RPC URL this client uses.
 
@@ -164,7 +164,7 @@ The RPC URL this client uses.
 
 > `readonly` `optional` **webSocketManager?**: `WebSocketManager`
 
-Defined in: [src/client/stellarClient.ts:86](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L86)
+Defined in: [src/client/stellarClient.ts:86](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L86)
 
 WebSocket manager for real-time event subscriptions.
 
@@ -174,7 +174,7 @@ WebSocket manager for real-time event subscriptions.
 
 > **clearAccountCache**(): `void`
 
-Defined in: [src/client/stellarClient.ts:347](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L347)
+Defined in: [src/client/stellarClient.ts:347](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L347)
 
 Clears the account cache, removing all cached account data.
 Useful for testing or when you need to force fresh data from the network.
@@ -201,7 +201,7 @@ console.log("Account cache cleared");
 
 > **getAccount**(`publicKey`): `Promise`\<`Account`\>
 
-Defined in: [src/client/stellarClient.ts:272](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L272)
+Defined in: [src/client/stellarClient.ts:272](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L272)
 
 Retrieves an account's information from the network with automatic retry on failure.
 
@@ -236,7 +236,7 @@ console.log("Balance:", account.balance());
 
 > **getAccountWithCache**(`publicKey`): `Promise`\<`Account`\>
 
-Defined in: [src/client/stellarClient.ts:298](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L298)
+Defined in: [src/client/stellarClient.ts:298](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L298)
 
 Retrieves an account's information with offline cache fallback.
 Tries to fetch from the network first, but falls back to cached data if the network is unavailable.
@@ -282,7 +282,7 @@ console.log("Cached sequence:", account2.sequenceNumber().toString());
 
 > **getConcurrencyStats**(): `any`
 
-Defined in: [src/client/stellarClient.ts:644](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L644)
+Defined in: [src/client/stellarClient.ts:644](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L644)
 
 Gets concurrency control statistics if enabled, showing request queue metrics.
 
@@ -316,7 +316,7 @@ console.log("Max concurrent requests:", stats.maxConcurrentRequests);
 
 > **getHealth**(): `Promise`\<`GetHealthResponse`\>
 
-Defined in: [src/client/stellarClient.ts:196](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L196)
+Defined in: [src/client/stellarClient.ts:196](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L196)
 
 Checks the health of the RPC server with automatic retry on failure.
 
@@ -342,7 +342,7 @@ console.log("RPC Status:", health.status);
 
 > **getLatestLedger**(): `Promise`\<`GetLatestLedgerResponse`\>
 
-Defined in: [src/client/stellarClient.ts:246](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L246)
+Defined in: [src/client/stellarClient.ts:246](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L246)
 
 Retrieves information about the latest ledger on the network.
 
@@ -369,7 +369,7 @@ console.log("Timestamp:", new Date(ledger.closedAt * 1000).toISOString());
 
 > **getNetwork**(): `Promise`\<`GetNetworkResponse`\>
 
-Defined in: [src/client/stellarClient.ts:221](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L221)
+Defined in: [src/client/stellarClient.ts:221](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L221)
 
 Retrieves network information including the network passphrase and friendbot URL.
 
@@ -396,7 +396,7 @@ console.log("Friendbot URL:", network.friendbotUrl);
 
 > **getTransaction**(`hash`): `Promise`\<`unknown`\>
 
-Defined in: [src/client/stellarClient.ts:496](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L496)
+Defined in: [src/client/stellarClient.ts:496](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L496)
 
 Retrieves the status of a submitted transaction with automatic retry on failure.
 
@@ -430,7 +430,7 @@ console.log("Status:", txStatus.status);
 
 > **pollTransaction**(`hash`, `params?`): `Promise`\<`unknown`\>
 
-Defined in: [src/client/stellarClient.ts:524](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L524)
+Defined in: [src/client/stellarClient.ts:524](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L524)
 
 Polls for a transaction to be confirmed or rejected, waiting until it reaches a final state.
 
@@ -491,7 +491,7 @@ console.log("Final status:", finalResult.status);
 
 > **prepareTransaction**(`tx`): `Promise`\<`Transaction`\<`Memo`\<`MemoType`\>, `Operation`[]\>\>
 
-Defined in: [src/client/stellarClient.ts:420](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L420)
+Defined in: [src/client/stellarClient.ts:420](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L420)
 
 Prepares a transaction by fetching the current ledger sequence and setting the correct min sequence age.
 
@@ -536,7 +536,7 @@ console.log("Prepared sequence:", preparedTx.sequence);
 
 > **sendTransaction**(`tx`): `Promise`\<`TransactionSendResult`\>
 
-Defined in: [src/client/stellarClient.ts:450](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L450)
+Defined in: [src/client/stellarClient.ts:450](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L450)
 
 Submits a signed transaction to the network, optionally signing with a wallet connector if configured.
 
@@ -583,7 +583,7 @@ console.log("Status:", result.status);
 
 > **signWithKeypair**(`tx`, `keypair`): `Promise`\<`Transaction`\<`Memo`\<`MemoType`\>, `Operation`[]\>\>
 
-Defined in: [src/client/stellarClient.ts:568](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L568)
+Defined in: [src/client/stellarClient.ts:568](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L568)
 
 Signs a transaction using a local Keypair for server-side or automated signing.
 
@@ -633,7 +633,7 @@ const signedTx = await client.signWithKeypair(tx, keypair);
 
 > **simulateTransaction**(`tx`): `Promise`\<`SimulateTransactionResponse`\>
 
-Defined in: [src/client/stellarClient.ts:378](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L378)
+Defined in: [src/client/stellarClient.ts:378](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L378)
 
 Simulates a transaction without submitting it to test validity and estimate costs.
 
@@ -683,7 +683,7 @@ console.log("Memory bytes:", simulation.results[0].memoryBytes);
 
 > `static` **getDefaultNetworkPassphrase**(`network`): `string`
 
-Defined in: [src/client/stellarClient.ts:613](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L613)
+Defined in: [src/client/stellarClient.ts:613](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L613)
 
 Gets the default network passphrase for a given Stellar network.
 
@@ -719,7 +719,7 @@ console.log(mainnetPassphrase); // "Public Global Stellar Network ; September 20
 
 > `static` **parseTransactionXdr**(`transactionXdr`, `networkPassphrase`): `Transaction`\<`Memo`\<`MemoType`\>, `Operation`[]\> \| `FeeBumpTransaction`
 
-Defined in: [src/client/stellarClient.ts:591](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L591)
+Defined in: [src/client/stellarClient.ts:591](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/client/stellarClient.ts#L591)
 
 Parses a base64-encoded transaction XDR string into a Transaction or FeeBumpTransaction object.
 

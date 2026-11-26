@@ -8,7 +8,7 @@
 
 > **normalizeContractError**(`error`, `contractId`, `method`): [`AxionveraError`](../classes/AxionveraError.md)
 
-Defined in: [src/errors/axionveraError.ts:175](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L175)
+Defined in: [src/errors/axionveraError.ts:175](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L175)
 
 Normalizes contract call errors.
 

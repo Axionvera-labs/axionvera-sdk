@@ -6,7 +6,7 @@
 
 # Class: LocalKeypairWalletConnector
 
-Defined in: [src/wallet/walletConnector.ts:67](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L67)
+Defined in: [src/wallet/walletConnector.ts:67](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L67)
 
 Wallet connector implementation using a local Keypair for server-side or automated signing.
 Useful for testing, development, and backend services without a browser wallet.
@@ -34,7 +34,7 @@ console.log("Public key:", publicKey);
 
 > **new LocalKeypairWalletConnector**(`keypair`): `LocalKeypairWalletConnector`
 
-Defined in: [src/wallet/walletConnector.ts:87](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L87)
+Defined in: [src/wallet/walletConnector.ts:87](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L87)
 
 Creates a new LocalKeypairWalletConnector with the provided Keypair.
 
@@ -71,7 +71,7 @@ const randomWallet = new LocalKeypairWalletConnector(randomKeypair);
 
 > **getPublicKey**(): `Promise`\<`string`\>
 
-Defined in: [src/wallet/walletConnector.ts:100](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L100)
+Defined in: [src/wallet/walletConnector.ts:100](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L100)
 
 Gets the public key from the stored Keypair.
 
@@ -98,7 +98,7 @@ console.log("Public key:", publicKey);
 
 > **signTransaction**(`transactionXdr`, `networkPassphrase`): `Promise`\<`string`\>
 
-Defined in: [src/wallet/walletConnector.ts:118](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L118)
+Defined in: [src/wallet/walletConnector.ts:118](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/wallet/walletConnector.ts#L118)
 
 Signs a transaction using the stored Keypair.
 

@@ -6,7 +6,7 @@
 
 # Interface: VaultInfo
 
-Defined in: [src/contracts/vault.ts:21](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L21)
+Defined in: [src/contracts/vault.ts:21](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L21)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [src/contracts/vault.ts:21](https://github.com/Listoncrypt/axionvera
 
 > **apy**: `number`
 
-Defined in: [src/contracts/vault.ts:24](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L24)
+Defined in: [src/contracts/vault.ts:24](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L24)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [src/contracts/vault.ts:24](https://github.com/Listoncrypt/axionvera
 
 > **lockPeriod**: `number`
 
-Defined in: [src/contracts/vault.ts:25](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L25)
+Defined in: [src/contracts/vault.ts:25](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L25)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [src/contracts/vault.ts:25](https://github.com/Listoncrypt/axionvera
 
 > **totalAssets**: `bigint`
 
-Defined in: [src/contracts/vault.ts:22](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L22)
+Defined in: [src/contracts/vault.ts:22](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L22)
 
 ***
 
@@ -38,4 +38,4 @@ Defined in: [src/contracts/vault.ts:22](https://github.com/Listoncrypt/axionvera
 
 > **totalSupply**: `bigint`
 
-Defined in: [src/contracts/vault.ts:23](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L23)
+Defined in: [src/contracts/vault.ts:23](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L23)

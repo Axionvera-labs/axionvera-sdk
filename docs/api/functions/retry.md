@@ -8,7 +8,7 @@
 
 > **retry**\<`T`\>(`fn`, `retryConfig?`): `Promise`\<`T`\>
 
-Defined in: [src/utils/httpInterceptor.ts:107](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/httpInterceptor.ts#L107)
+Defined in: [src/utils/httpInterceptor.ts:107](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/httpInterceptor.ts#L107)
 
 Executes a function with automatic retries on failure.
 Uses exponential backoff between retry attempts.

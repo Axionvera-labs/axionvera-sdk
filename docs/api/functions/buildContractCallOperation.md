@@ -8,7 +8,7 @@
 
 > **buildContractCallOperation**(`params`): `Operation2`
 
-Defined in: [src/utils/transactionBuilder.ts:81](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/transactionBuilder.ts#L81)
+Defined in: [src/utils/transactionBuilder.ts:81](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/transactionBuilder.ts#L81)
 
 Builds a Soroban contract call operation.
 

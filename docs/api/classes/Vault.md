@@ -6,7 +6,7 @@
 
 # Class: Vault
 
-Defined in: [src/contracts/vault.ts:28](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L28)
+Defined in: [src/contracts/vault.ts:28](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L28)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: [src/contracts/vault.ts:28](https://github.com/Listoncrypt/axionvera
 
 > **new Vault**(`config`): `Vault`
 
-Defined in: [src/contracts/vault.ts:33](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L33)
+Defined in: [src/contracts/vault.ts:33](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L33)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: [src/contracts/vault.ts:33](https://github.com/Listoncrypt/axionvera
 
 > **claimRewards**(`signer?`): `Promise`\<`ContractTransaction`\>
 
-Defined in: [src/contracts/vault.ts:303](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L303)
+Defined in: [src/contracts/vault.ts:303](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L303)
 
 Claims pending rewards for the connected user.
 
@@ -75,7 +75,7 @@ console.log("Rewards claimed");
 
 > **connect**(`signer`): `Vault`
 
-Defined in: [src/contracts/vault.ts:61](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L61)
+Defined in: [src/contracts/vault.ts:61](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L61)
 
 Connects the vault instance with a signer for write operations.
 
@@ -114,7 +114,7 @@ const vaultWithSigner = vault.connect(signer);
 
 > **convertToAssets**(`shares`): `Promise`\<`bigint`\>
 
-Defined in: [src/contracts/vault.ts:163](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L163)
+Defined in: [src/contracts/vault.ts:163](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L163)
 
 Converts a given amount of vault shares to the equivalent amount of underlying assets.
 
@@ -152,7 +152,7 @@ console.log("Assets for 100 shares:", assets);
 
 > **convertToShares**(`assets`): `Promise`\<`bigint`\>
 
-Defined in: [src/contracts/vault.ts:185](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L185)
+Defined in: [src/contracts/vault.ts:185](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L185)
 
 Converts a given amount of underlying assets to the equivalent amount of vault shares.
 
@@ -190,7 +190,7 @@ console.log("Shares for 100 assets:", shares);
 
 > **deposit**(`params`, `signer?`): `Promise`\<`ContractTransaction`\>
 
-Defined in: [src/contracts/vault.ts:214](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L214)
+Defined in: [src/contracts/vault.ts:214](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L214)
 
 Deposits assets into the vault and receives vault shares in return.
 
@@ -246,7 +246,7 @@ console.log("Deposit confirmed");
 
 > **estimateDepositGas**(`amount`): `Promise`\<`bigint`\>
 
-Defined in: [src/contracts/vault.ts:359](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L359)
+Defined in: [src/contracts/vault.ts:359](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L359)
 
 Estimates the gas cost for a deposit transaction.
 
@@ -284,7 +284,7 @@ console.log("Estimated gas:", gasEstimate);
 
 > **estimateWithdrawGas**(`amount`): `Promise`\<`bigint`\>
 
-Defined in: [src/contracts/vault.ts:381](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L381)
+Defined in: [src/contracts/vault.ts:381](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L381)
 
 Estimates the gas cost for a withdrawal transaction.
 
@@ -322,7 +322,7 @@ console.log("Estimated gas:", gasEstimate);
 
 > **getAssetsBalance**(`userAddress`): `Promise`\<`bigint`\>
 
-Defined in: [src/contracts/vault.ts:141](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L141)
+Defined in: [src/contracts/vault.ts:141](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L141)
 
 Retrieves the user's balance converted to underlying assets.
 
@@ -360,7 +360,7 @@ console.log("Underlying assets:", assetBalance);
 
 > **getBalance**(`userAddress`): `Promise`\<`bigint`\>
 
-Defined in: [src/contracts/vault.ts:119](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L119)
+Defined in: [src/contracts/vault.ts:119](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L119)
 
 Retrieves the user's vault balance in shares.
 
@@ -398,7 +398,7 @@ console.log("Vault shares:", balance);
 
 > **getPendingRewards**(`userAddress`): `Promise`\<`bigint`\>
 
-Defined in: [src/contracts/vault.ts:337](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L337)
+Defined in: [src/contracts/vault.ts:337](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L337)
 
 Retrieves the pending rewards for a specific user.
 
@@ -436,7 +436,7 @@ console.log("Pending rewards:", rewards);
 
 > **getVaultInfo**(): `Promise`\<[`VaultInfo`](../interfaces/VaultInfo.md)\>
 
-Defined in: [src/contracts/vault.ts:86](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L86)
+Defined in: [src/contracts/vault.ts:86](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L86)
 
 Retrieves vault information including total assets, total supply, APY, and lock period.
 
@@ -468,7 +468,7 @@ console.log("Lock period:", info.lockPeriod);
 
 > **withdraw**(`params`, `signer?`): `Promise`\<`ContractTransaction`\>
 
-Defined in: [src/contracts/vault.ts:260](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L260)
+Defined in: [src/contracts/vault.ts:260](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L260)
 
 Withdraws assets from the vault by burning vault shares.
 

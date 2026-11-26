@@ -22,7 +22,7 @@ npm -v
 ### Clone and install
 
 ```bash
-git clone https://github.com/axionvera/axionvera-sdk.git
+git clone https://github.com/Axionvera-labs/axionvera-sdk.git
 cd axionvera-sdk
 npm ci
 ```

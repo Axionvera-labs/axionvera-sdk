@@ -8,7 +8,7 @@
 
 > **normalizeRpcError**(`error`, `operation`): [`AxionveraError`](../classes/AxionveraError.md)
 
-Defined in: [src/errors/axionveraError.ts:104](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L104)
+Defined in: [src/errors/axionveraError.ts:104](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L104)
 
 Normalizes RPC errors from Stellar/Soroban RPC responses.
 

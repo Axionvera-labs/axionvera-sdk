@@ -7,7 +7,7 @@
 [![npm version](https://img.shields.io/npm/v/axionvera-sdk.svg)](https://www.npmjs.com/package/axionvera-sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/%3C%2F%3E-TypeScript-%230074c1.svg)](https://www.typescriptlang.org/)
-[![Build Status](https://github.com/axionvera/axionvera-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/axionvera/axionvera-sdk/actions)
+[![Build Status](https://github.com/Axionvera-labs/axionvera-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/Axionvera-labs/axionvera-sdk/actions)
 
 **Axionvera SDK** is a powerful, robust TypeScript developer toolkit designed to simplify interactions with Axionvera smart contracts deployed on the Stellar blockchain using Soroban. It provides a clean, strongly typed interface for dApp developers to connect, build, simulate, and submit transactions with ease.
 
@@ -257,7 +257,7 @@ Please read our [Contributing Guidelines](_media/CONTRIBUTING.md) for details on
 To set up the project locally for development:
 
 ```bash
-git clone https://github.com/axionvera/axionvera-sdk.git
+git clone https://github.com/Axionvera-labs/axionvera-sdk.git
 cd axionvera-sdk
 npm ci
 npm run build
@@ -283,7 +283,7 @@ This project is licensed under the MIT License - see the [LICENSE](_media/LICENS
 
 If you have any questions, feedback, or need support, feel free to reach out:
 
-- **GitHub Issues**: For bug reports and feature requests, please use the [Issue Tracker](https://github.com/axionvera/axionvera-sdk/issues).
+- **GitHub Issues**: For bug reports and feature requests, please use the [Issue Tracker](https://github.com/Axionvera-labs/axionvera-sdk/issues).
 - **Website**: [https://axionvera.com](https://axionvera.com)
 - **Twitter**: [@Axionvera](https://twitter.com/axionvera)
 

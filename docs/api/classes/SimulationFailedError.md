@@ -6,7 +6,7 @@
 
 # Class: SimulationFailedError
 
-Defined in: [src/errors/axionveraError.ts:78](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L78)
+Defined in: [src/errors/axionveraError.ts:78](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L78)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [src/errors/axionveraError.ts:78](https://github.com/Listoncrypt/axi
 
 > **new SimulationFailedError**(`message`, `options?`): `SimulationFailedError`
 
-Defined in: [src/errors/axionveraError.ts:81](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L81)
+Defined in: [src/errors/axionveraError.ts:81](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L81)
 
 #### Parameters
 
@@ -68,7 +68,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 > `readonly` `optional` **originalError?**: `unknown`
 
-Defined in: [src/errors/axionveraError.ts:29](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L29)
+Defined in: [src/errors/axionveraError.ts:29](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L29)
 
 #### Inherited from
 
@@ -80,7 +80,7 @@ Defined in: [src/errors/axionveraError.ts:29](https://github.com/Listoncrypt/axi
 
 > `readonly` `optional` **requestId?**: `string`
 
-Defined in: [src/errors/axionveraError.ts:28](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L28)
+Defined in: [src/errors/axionveraError.ts:28](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L28)
 
 #### Inherited from
 
@@ -92,7 +92,7 @@ Defined in: [src/errors/axionveraError.ts:28](https://github.com/Listoncrypt/axi
 
 > `readonly` `optional` **simulationResult?**: `unknown`
 
-Defined in: [src/errors/axionveraError.ts:79](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L79)
+Defined in: [src/errors/axionveraError.ts:79](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L79)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
 
 > `readonly` `optional` **statusCode?**: `number`
 
-Defined in: [src/errors/axionveraError.ts:27](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L27)
+Defined in: [src/errors/axionveraError.ts:27](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/errors/axionveraError.ts#L27)
 
 #### Inherited from
 

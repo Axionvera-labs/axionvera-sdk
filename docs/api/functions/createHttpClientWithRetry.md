@@ -8,7 +8,7 @@
 
 > **createHttpClientWithRetry**(`retryConfig?`): `AxiosInstance`
 
-Defined in: [src/utils/httpInterceptor.ts:59](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/httpInterceptor.ts#L59)
+Defined in: [src/utils/httpInterceptor.ts:59](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/httpInterceptor.ts#L59)
 
 Creates an Axios client with automatic retry interceptors.
 

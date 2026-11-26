@@ -6,7 +6,7 @@
 
 # Interface: DepositParams
 
-Defined in: [src/contracts/vault.ts:10](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L10)
+Defined in: [src/contracts/vault.ts:10](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L10)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [src/contracts/vault.ts:10](https://github.com/Listoncrypt/axionvera
 
 > **amount**: `bigint`
 
-Defined in: [src/contracts/vault.ts:11](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L11)
+Defined in: [src/contracts/vault.ts:11](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L11)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [src/contracts/vault.ts:11](https://github.com/Listoncrypt/axionvera
 
 > `optional` **asset?**: `string`
 
-Defined in: [src/contracts/vault.ts:12](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L12)
+Defined in: [src/contracts/vault.ts:12](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L12)
 
 ***
 
@@ -30,4 +30,4 @@ Defined in: [src/contracts/vault.ts:12](https://github.com/Listoncrypt/axionvera
 
 > `optional` **referralCode?**: `string`
 
-Defined in: [src/contracts/vault.ts:13](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L13)
+Defined in: [src/contracts/vault.ts:13](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L13)

@@ -8,7 +8,7 @@
 
 > **toScVal**(`arg`): `ScVal`
 
-Defined in: [src/utils/transactionBuilder.ts:41](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/transactionBuilder.ts#L41)
+Defined in: [src/utils/transactionBuilder.ts:41](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/transactionBuilder.ts#L41)
 
 Converts a value to an ScVal for contract interactions.
 

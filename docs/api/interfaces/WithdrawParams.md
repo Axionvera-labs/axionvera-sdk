@@ -6,7 +6,7 @@
 
 # Interface: WithdrawParams
 
-Defined in: [src/contracts/vault.ts:16](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L16)
+Defined in: [src/contracts/vault.ts:16](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L16)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [src/contracts/vault.ts:16](https://github.com/Listoncrypt/axionvera
 
 > **amount**: `bigint`
 
-Defined in: [src/contracts/vault.ts:17](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L17)
+Defined in: [src/contracts/vault.ts:17](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L17)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [src/contracts/vault.ts:17](https://github.com/Listoncrypt/axionvera
 
 > `optional` **asset?**: `string`
 
-Defined in: [src/contracts/vault.ts:18](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L18)
+Defined in: [src/contracts/vault.ts:18](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/contracts/vault.ts#L18)

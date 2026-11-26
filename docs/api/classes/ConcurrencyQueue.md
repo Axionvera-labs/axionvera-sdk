@@ -6,7 +6,7 @@
 
 # Class: ConcurrencyQueue
 
-Defined in: [src/utils/concurrencyQueue.ts:18](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L18)
+Defined in: [src/utils/concurrencyQueue.ts:18](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L18)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: [src/utils/concurrencyQueue.ts:18](https://github.com/Listoncrypt/ax
 
 > **new ConcurrencyQueue**(`config`): `ConcurrencyQueue`
 
-Defined in: [src/utils/concurrencyQueue.ts:26](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L26)
+Defined in: [src/utils/concurrencyQueue.ts:26](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L26)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: [src/utils/concurrencyQueue.ts:26](https://github.com/Listoncrypt/ax
 
 > **clearQueue**(): `void`
 
-Defined in: [src/utils/concurrencyQueue.ts:195](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L195)
+Defined in: [src/utils/concurrencyQueue.ts:195](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L195)
 
 Clear all queued requests (useful for cleanup)
 
@@ -46,7 +46,7 @@ Clear all queued requests (useful for cleanup)
 
 > **destroy**(): `void`
 
-Defined in: [src/utils/concurrencyQueue.ts:221](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L221)
+Defined in: [src/utils/concurrencyQueue.ts:221](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L221)
 
 Destroy the queue and cleanup resources
 
@@ -60,7 +60,7 @@ Destroy the queue and cleanup resources
 
 > **execute**\<`T`\>(`requestFn`): `Promise`\<`T`\>
 
-Defined in: [src/utils/concurrencyQueue.ts:39](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L39)
+Defined in: [src/utils/concurrencyQueue.ts:39](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L39)
 
 Execute a request with concurrency control
 
@@ -86,7 +86,7 @@ Execute a request with concurrency control
 
 > **getQueueStatus**(): `object`
 
-Defined in: [src/utils/concurrencyQueue.ts:179](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L179)
+Defined in: [src/utils/concurrencyQueue.ts:179](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L179)
 
 Get queue status for monitoring
 
@@ -156,7 +156,7 @@ Get queue status for monitoring
 
 > **getStats**(): `object`
 
-Defined in: [src/utils/concurrencyQueue.ts:161](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L161)
+Defined in: [src/utils/concurrencyQueue.ts:161](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L161)
 
 Get current queue statistics
 
@@ -210,7 +210,7 @@ Get current queue statistics
 
 > **updateConfig**(`newConfig`): `void`
 
-Defined in: [src/utils/concurrencyQueue.ts:214](https://github.com/Listoncrypt/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L214)
+Defined in: [src/utils/concurrencyQueue.ts:214](https://github.com/Axionvera-labs/axionvera-sdk/blob/924107f0c10e2b8e3cb36af7363f52ccf5d19f5f/src/utils/concurrencyQueue.ts#L214)
 
 Update configuration
 
