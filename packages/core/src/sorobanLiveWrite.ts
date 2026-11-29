@@ -9,7 +9,7 @@ import {
   rpc,
   xdr,
 } from '@stellar/stellar-sdk';
-import { ContractError, NetworkError, ValidationError } from './errors';
+import { ContractError, NetworkError, TransactionAbortedError, ValidationError } from './errors';
 import {
   normalizeAmount,
   transactionFailed,
@@ -23,7 +23,10 @@ import {
   type CampaignIdInput,
   type CreateCampaignInput,
 } from './contracts/campaign';
-import { normalizeCampaignContractError } from './contracts/campaignErrors';
+import {
+  extractCampaignContractErrorCode,
+  normalizeCampaignContractError,
+} from './contracts/campaignErrors';
 
 export type SorobanWriteArg = string | number | boolean | bigint | xdr.ScVal;
 
@@ -62,6 +65,8 @@ export interface SubmitSignedTransactionOptions {
   poll?: boolean;
   pollIntervalMs?: number;
   maxPollAttempts?: number;
+  signal?: AbortSignal;
+  delay?: (ms: number) => Promise<void>;
 }
 
 function requireNonEmptyString(value: string | undefined, name: string): string {
@@ -72,8 +77,30 @@ function requireNonEmptyString(value: string | undefined, name: string): string 
   return value.trim();
 }
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(
+  ms: number,
+  delay?: (ms: number) => Promise<void>,
+  signal?: AbortSignal,
+): Promise<void> {
+  if (signal?.aborted) {
+    return Promise.resolve();
+  }
+
+  if (delay) {
+    return delay(ms);
+  }
+
+  return new Promise((resolve) => {
+    const onAbort = () => {
+      clearTimeout(timeoutId);
+      resolve();
+    };
+    const timeoutId = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 export function toSorobanWriteScVal(value: SorobanWriteArg): xdr.ScVal {
@@ -206,6 +233,15 @@ export class StellarSorobanWriter {
     const poll = options.poll ?? true;
     const pollIntervalMs = options.pollIntervalMs ?? 1_000;
     const maxPollAttempts = options.maxPollAttempts ?? 30;
+    const { signal, delay } = options;
+
+    if (!Number.isFinite(pollIntervalMs) || pollIntervalMs < 0) {
+      throw new ValidationError('pollIntervalMs must be a non-negative number');
+    }
+
+    if (!Number.isInteger(maxPollAttempts) || maxPollAttempts < 1) {
+      throw new ValidationError('maxPollAttempts must be a positive integer');
+    }
 
     try {
       const signedTransaction = TransactionBuilder.fromXDR(
@@ -228,9 +264,13 @@ export class StellarSorobanWriter {
         return transactionPending(hash, submitted);
       }
 
-      return await this.waitForTransaction(hash, pollIntervalMs, maxPollAttempts);
+      return await this.waitForTransaction(hash, pollIntervalMs, maxPollAttempts, signal, delay);
     } catch (error) {
-      if (error instanceof ValidationError || error instanceof ContractError) {
+      if (
+        error instanceof ValidationError ||
+        error instanceof ContractError ||
+        error instanceof TransactionAbortedError
+      ) {
         throw error;
       }
 
@@ -245,12 +285,27 @@ export class StellarSorobanWriter {
     hash: string,
     pollIntervalMs: number,
     maxPollAttempts: number,
+    signal?: AbortSignal,
+    delay?: (ms: number) => Promise<void>,
   ): Promise<TransactionActionResult> {
+    if (signal?.aborted) {
+      throw new TransactionAbortedError(hash);
+    }
+
     for (let attempt = 0; attempt < maxPollAttempts; attempt += 1) {
+      if (signal?.aborted) {
+        throw new TransactionAbortedError(hash);
+      }
+
       const tx = requireRecordResponse(
         await this.server.getTransaction(hash),
         'Soroban transaction lookup',
       );
+
+      if (signal?.aborted) {
+        throw new TransactionAbortedError(hash);
+      }
+
       const status = extractStatus(tx);
 
       if (status === 'SUCCESS') {
@@ -262,7 +317,13 @@ export class StellarSorobanWriter {
         return transactionFailed(hash, extractError(tx), tx);
       }
 
-      await sleep(pollIntervalMs);
+      if (attempt < maxPollAttempts - 1) {
+        await sleep(pollIntervalMs, delay, signal);
+
+        if (signal?.aborted) {
+          throw new TransactionAbortedError(hash);
+        }
+      }
     }
 
     return transactionTimeout(hash);
@@ -282,7 +343,7 @@ export class StellarVaultWriter {
   }): Promise<StellarPreparedWriteTransaction> {
     return this.writer.prepareWrite({
       method: 'deposit',
-      args: [input.from, normalizeAmount(input.amount)],
+      args: [requireNonEmptyString(input.from, 'from'), normalizeAmount(input.amount)],
     });
   }
 
@@ -292,7 +353,7 @@ export class StellarVaultWriter {
   }): Promise<StellarPreparedWriteTransaction> {
     return this.writer.prepareWrite({
       method: 'withdraw',
-      args: [input.to, normalizeAmount(input.amount)],
+      args: [requireNonEmptyString(input.to, 'to'), normalizeAmount(input.amount)],
     });
   }
 
@@ -301,7 +362,7 @@ export class StellarVaultWriter {
   }): Promise<StellarPreparedWriteTransaction> {
     return this.writer.prepareWrite({
       method: 'claim_rewards',
-      args: [input.address],
+      args: [requireNonEmptyString(input.address, 'address')],
     });
   }
 
@@ -431,6 +492,13 @@ export class StellarCampaignWriter {
   async prepareCreateCampaign(
     input: CreateCampaignInput,
   ): Promise<StellarPreparedWriteTransaction> {
+    const admin = requireNonEmptyString(input.admin, 'admin');
+    const rewardToken = requireNonEmptyString(
+      input.rewardToken,
+      'rewardToken',
+    );
+    const name = requireNonEmptyString(input.name, 'name');
+
     const startTime = normalizeCampaignU64(
       input.startTime,
       'startTime',
@@ -449,9 +517,9 @@ export class StellarCampaignWriter {
     return this.prepareWrite({
       method: 'create_campaign',
       args: [
-        toSorobanWriteScVal(input.admin),
-        toSorobanWriteScVal(input.rewardToken),
-        toSorobanWriteScVal(input.name),
+        toSorobanWriteScVal(admin),
+        toSorobanWriteScVal(rewardToken),
+        toSorobanWriteScVal(name),
         nativeToScVal(startTime, { type: 'u64' }),
         nativeToScVal(endTime, { type: 'u64' }),
         campaignI128ToScVal(
@@ -702,9 +770,24 @@ export class StellarCampaignWriter {
     signedXdr: string,
     options?: SubmitSignedTransactionOptions,
   ): Promise<TransactionActionResult> {
-    return this.writer.submitSignedTransaction(
-      signedXdr,
-      options,
-    );
+    try {
+      return await this.writer.submitSignedTransaction(
+        signedXdr,
+        options,
+      );
+    } catch (error) {
+      if (
+        error instanceof ValidationError ||
+        error instanceof TransactionAbortedError
+      ) {
+        throw error;
+      }
+
+      if (extractCampaignContractErrorCode(error) !== undefined) {
+        throw normalizeCampaignContractError(error);
+      }
+
+      throw error;
+    }
   }
 }

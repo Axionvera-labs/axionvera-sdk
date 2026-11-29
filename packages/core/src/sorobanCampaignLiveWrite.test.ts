@@ -4,7 +4,7 @@ import {
 } from '@stellar/stellar-sdk';
 import { describe, expect, it } from 'vitest';
 
-import { ContractError } from './errors';
+import { ContractError, ValidationError } from './errors';
 
 import {
   StellarCampaignWriter,
@@ -408,5 +408,46 @@ describe('Campaign live write error normalization', () => {
       contractCode: 17,
       contractErrorName: 'DuplicateActivation',
     });
+  });
+
+  it('rejects empty admin, rewardToken, or name in prepareCreateCampaign', async () => {
+    const writer = new StellarCampaignWriter({
+      contractId: CONTRACT_ID,
+      sourcePublicKey: ADMIN,
+      server: new FakeWriteServer(),
+    });
+
+    await expect(
+      writer.prepareCreateCampaign({
+        admin: '  ',
+        rewardToken: REWARD_TOKEN,
+        name: 'SDK Test Campaign',
+        startTime: 1_800_000_000n,
+        endTime: 1_800_086_400n,
+        perAgentCap: 30_000_000n,
+      }),
+    ).rejects.toThrow(ValidationError);
+
+    await expect(
+      writer.prepareCreateCampaign({
+        admin: ADMIN,
+        rewardToken: '',
+        name: 'SDK Test Campaign',
+        startTime: 1_800_000_000n,
+        endTime: 1_800_086_400n,
+        perAgentCap: 30_000_000n,
+      }),
+    ).rejects.toThrow(ValidationError);
+
+    await expect(
+      writer.prepareCreateCampaign({
+        admin: ADMIN,
+        rewardToken: REWARD_TOKEN,
+        name: '   ',
+        startTime: 1_800_000_000n,
+        endTime: 1_800_086_400n,
+        perAgentCap: 30_000_000n,
+      }),
+    ).rejects.toThrow(ValidationError);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TransactionTimeoutError, ValidationError } from './errors';
+import { TransactionAbortedError, TransactionTimeoutError, ValidationError } from './errors';
 import {
   createContractCallRequest,
   isUnsignedTransactionSigningRequest,
@@ -294,6 +294,69 @@ describe('waitForTransaction', () => {
     };
     await waitForTransaction({ lookup, hash: `  ${HASH}  `, delay: noopDelay });
     expect(received).toBe(HASH);
+  });
+
+  it('throws TransactionAbortedError immediately when signal is pre-aborted', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    let called = 0;
+    const lookup = async () => {
+      called += 1;
+      return { hash: HASH, status: 'success' } as TransactionResult;
+    };
+
+    const promise = waitForTransaction({
+      lookup,
+      hash: HASH,
+      delay: noopDelay,
+      signal: controller.signal,
+    });
+
+    await expect(promise).rejects.toThrow(TransactionAbortedError);
+    await expect(promise).rejects.toMatchObject({ code: 'TRANSACTION_ABORTED' });
+    expect(called).toBe(0);
+  });
+
+  it('throws TransactionAbortedError when aborted during lookup', async () => {
+    const controller = new AbortController();
+    const lookup = async () => {
+      controller.abort();
+      return { hash: HASH, status: 'pending' } as TransactionResult;
+    };
+
+    await expect(
+      waitForTransaction({
+        lookup,
+        hash: HASH,
+        delay: noopDelay,
+        signal: controller.signal,
+      }),
+    ).rejects.toThrow(TransactionAbortedError);
+  });
+
+  it('throws TransactionAbortedError when aborted during sleep between polls', async () => {
+    const controller = new AbortController();
+    let calls = 0;
+    const lookup = async () => {
+      calls += 1;
+      return { hash: HASH, status: 'pending' } as TransactionResult;
+    };
+
+    const promise = waitForTransaction({
+      lookup,
+      hash: HASH,
+      interval: 5_000,
+      maxAttempts: 5,
+      signal: controller.signal,
+    });
+
+    // Yield to let the first lookup finish and enter sleep, then abort
+    await Promise.resolve();
+    await Promise.resolve();
+    controller.abort();
+
+    await expect(promise).rejects.toThrow(TransactionAbortedError);
+    expect(calls).toBe(1);
   });
 });
 

@@ -1,4 +1,4 @@
-import { TransactionTimeoutError, ValidationError } from './errors';
+import { TransactionAbortedError, TransactionTimeoutError, ValidationError } from './errors';
 import type {
   AmountInput,
   SignedTransactionResult,
@@ -259,11 +259,28 @@ export interface WaitForTransactionParams {
   maxAttempts?: number;
   /** Injectable delay used between polls; defaults to a setTimeout-backed sleep. */
   delay?: (ms: number) => Promise<void>;
+  /** Optional AbortSignal to cancel polling early. */
+  signal?: AbortSignal;
 }
 
-const sleep = async (ms: number, delay?: (ms: number) => Promise<void>): Promise<void> => {
+const sleep = async (
+  ms: number,
+  delay?: (ms: number) => Promise<void>,
+  signal?: AbortSignal
+): Promise<void> => {
+  if (signal?.aborted) return;
   if (delay) return delay(ms);
-  return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise<void>((resolve) => {
+    const onAbort = () => {
+      clearTimeout(timeoutId);
+      resolve();
+    };
+    const timeoutId = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
 };
 
 /**
@@ -281,7 +298,7 @@ const sleep = async (ms: number, delay?: (ms: number) => Promise<void>): Promise
 export async function waitForTransaction(
   params: WaitForTransactionParams
 ): Promise<TransactionResult> {
-  const { lookup, hash, interval = 1000, maxAttempts = 30, delay } = params;
+  const { lookup, hash, interval = 1000, maxAttempts = 30, delay, signal } = params;
 
   if (typeof lookup !== 'function') {
     throw new ValidationError('lookup must be a function');
@@ -301,8 +318,20 @@ export async function waitForTransaction(
 
   const trimmedHash = hash.trim();
 
+  if (signal?.aborted) {
+    throw new TransactionAbortedError(trimmedHash);
+  }
+
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    if (signal?.aborted) {
+      throw new TransactionAbortedError(trimmedHash);
+    }
+
     const result = await lookup(trimmedHash);
+
+    if (signal?.aborted) {
+      throw new TransactionAbortedError(trimmedHash);
+    }
 
     if (result.status === 'success' || result.status === 'failed') {
       return result;
@@ -313,7 +342,11 @@ export async function waitForTransaction(
       throw new TransactionTimeoutError(trimmedHash);
     }
 
-    await sleep(interval, delay);
+    await sleep(interval, delay, signal);
+
+    if (signal?.aborted) {
+      throw new TransactionAbortedError(trimmedHash);
+    }
   }
 
   // Unreachable given the loop bound above, but keeps the compiler happy.

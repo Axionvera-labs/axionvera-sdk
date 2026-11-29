@@ -1,6 +1,6 @@
 import { Account } from '@stellar/stellar-sdk';
-import { describe, expect, it } from 'vitest';
-import { ContractError, ValidationError } from './errors';
+import { describe, expect, it, vi } from 'vitest';
+import { ContractError, TransactionAbortedError, ValidationError } from './errors';
 import {
   StellarSorobanWriter,
   StellarVaultWriter,
@@ -244,5 +244,88 @@ describe('soroban live write helpers', () => {
     });
 
     await expect(writer.submitSignedTransaction(prepared.unsignedXdr)).rejects.toThrow(ContractError);
+  });
+
+  it('rejects invalid pollIntervalMs and maxPollAttempts options', async () => {
+    const writer = new StellarVaultWriter({
+      contractId: CONTRACT_ID,
+      sourcePublicKey: PUBLIC_KEY,
+      server: new FakeWriteServer(),
+    });
+
+    const prepared = await writer.prepareDeposit({
+      from: PUBLIC_KEY,
+      amount: 100,
+    });
+
+    await expect(
+      writer.submitSignedTransaction(prepared.unsignedXdr, { pollIntervalMs: -1 }),
+    ).rejects.toThrow(ValidationError);
+
+    await expect(
+      writer.submitSignedTransaction(prepared.unsignedXdr, { maxPollAttempts: 0 }),
+    ).rejects.toThrow(ValidationError);
+  });
+
+  it('does not sleep after the final poll attempt on timeout', async () => {
+    const server = new FakeWriteServer(
+      { status: 'PENDING', hash: 'abc123' },
+      { status: 'NOT_FOUND' },
+    );
+    const delay = vi.fn().mockResolvedValue(undefined);
+    const writer = new StellarVaultWriter({
+      contractId: CONTRACT_ID,
+      sourcePublicKey: PUBLIC_KEY,
+      server,
+    });
+
+    const prepared = await writer.prepareDeposit({
+      from: PUBLIC_KEY,
+      amount: 100,
+    });
+
+    const result = await writer.submitSignedTransaction(prepared.unsignedXdr, {
+      pollIntervalMs: 10,
+      maxPollAttempts: 3,
+      delay,
+    });
+
+    expect(result.status).toBe('timeout');
+    expect(delay).toHaveBeenCalledTimes(2);
+  });
+
+  it('aborts polling when AbortSignal is triggered', async () => {
+    const controller = new AbortController();
+    controller.abort();
+
+    const server = new FakeWriteServer();
+    const writer = new StellarVaultWriter({
+      contractId: CONTRACT_ID,
+      sourcePublicKey: PUBLIC_KEY,
+      server,
+    });
+
+    const prepared = await writer.prepareDeposit({
+      from: PUBLIC_KEY,
+      amount: 100,
+    });
+
+    await expect(
+      writer.submitSignedTransaction(prepared.unsignedXdr, {
+        signal: controller.signal,
+      }),
+    ).rejects.toThrow(TransactionAbortedError);
+  });
+
+  it('validates non-empty addresses in StellarVaultWriter prepare methods', async () => {
+    const writer = new StellarVaultWriter({
+      contractId: CONTRACT_ID,
+      sourcePublicKey: PUBLIC_KEY,
+      server: new FakeWriteServer(),
+    });
+
+    await expect(writer.prepareDeposit({ from: '  ', amount: 100 })).rejects.toThrow(ValidationError);
+    await expect(writer.prepareWithdraw({ to: '', amount: 100 })).rejects.toThrow(ValidationError);
+    await expect(writer.prepareClaimRewards({ address: '' })).rejects.toThrow(ValidationError);
   });
 });

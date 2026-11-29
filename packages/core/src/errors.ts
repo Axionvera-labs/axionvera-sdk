@@ -4,7 +4,8 @@ export type AxionveraErrorCode =
   | 'NETWORK_ERROR'
   | 'WALLET_ERROR'
   | 'CONTRACT_ERROR'
-  | 'TRANSACTION_TIMEOUT';
+  | 'TRANSACTION_TIMEOUT'
+  | 'TRANSACTION_ABORTED';
 
 export class AxionveraError extends Error {
   readonly code: AxionveraErrorCode;
@@ -50,6 +51,16 @@ export class TransactionTimeoutError extends AxionveraError {
   constructor(hash: string) {
     super(`Transaction confirmation timed out for ${hash}`, 'TRANSACTION_TIMEOUT');
     this.name = 'TransactionTimeoutError';
+  }
+}
+
+export class TransactionAbortedError extends AxionveraError {
+  constructor(hash?: string) {
+    super(
+      hash ? `Transaction polling aborted for ${hash}` : 'Transaction polling aborted',
+      'TRANSACTION_ABORTED'
+    );
+    this.name = 'TransactionAbortedError';
   }
 }
 

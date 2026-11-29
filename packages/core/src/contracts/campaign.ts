@@ -248,9 +248,9 @@ export class CampaignContract {
     }
 
     return this.invoke<bigint>('create_campaign', [
-      input.admin,
-      input.rewardToken,
-      input.name,
+      requireNonEmptyString(input.admin, 'admin'),
+      requireNonEmptyString(input.rewardToken, 'rewardToken'),
+      requireNonEmptyString(input.name, 'name'),
       startTime,
       endTime,
       perAgentCap,
