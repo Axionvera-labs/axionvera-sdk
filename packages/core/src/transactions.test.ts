@@ -122,8 +122,18 @@ describe('normalizeAmount', () => {
     expect(() => normalizeAmount('-5')).toThrow(ValidationError);
   });
 
-  it('throws an error for invalid amount strings', () => {
-    expect(() => normalizeAmount('invalid')).toThrow();
+  it('throws ValidationError for invalid amount strings', () => {
+    expect(() => normalizeAmount('invalid')).toThrow(ValidationError);
+    expect(() => normalizeAmount('1.5')).toThrow(ValidationError);
+    expect(() => normalizeAmount('')).toThrow(ValidationError);
+    expect(() => normalizeAmount('   ')).toThrow(ValidationError);
+  });
+
+  it('throws ValidationError for non-integer or unsafe number amounts', () => {
+    expect(() => normalizeAmount(1.5)).toThrow(ValidationError);
+    expect(() => normalizeAmount(Number.NaN)).toThrow(ValidationError);
+    expect(() => normalizeAmount(Number.POSITIVE_INFINITY)).toThrow(ValidationError);
+    expect(() => normalizeAmount(Number.MAX_SAFE_INTEGER + 1)).toThrow(ValidationError);
   });
 });
 
@@ -478,16 +488,22 @@ describe('validateTransactionSubmissionRequest', () => {
       expect(() => validateTransactionSubmissionRequest(input)).toThrow('metadata must be an object');
     });
 
-    it('accepts null as valid metadata (object type)', () => {
-      const input: TransactionSubmissionRequestInput = {
+    it('throws ValidationError when metadata is null or an array', () => {
+      const nullInput: TransactionSubmissionRequestInput = {
         transactionXdr: VALID_XDR,
         networkPassphrase: VALID_PASSPHRASE,
         metadata: null as any
       };
+      const arrayInput: TransactionSubmissionRequestInput = {
+        transactionXdr: VALID_XDR,
+        networkPassphrase: VALID_PASSPHRASE,
+        metadata: [] as any
+      };
 
-      const result = validateTransactionSubmissionRequest(input);
-
-      expect(result.metadata).toBe(null);
+      expect(() => validateTransactionSubmissionRequest(nullInput)).toThrow(ValidationError);
+      expect(() => validateTransactionSubmissionRequest(nullInput)).toThrow('metadata must be an object');
+      expect(() => validateTransactionSubmissionRequest(arrayInput)).toThrow(ValidationError);
+      expect(() => validateTransactionSubmissionRequest(arrayInput)).toThrow('metadata must be an object');
     });
 
     it('accepts empty object as metadata', () => {

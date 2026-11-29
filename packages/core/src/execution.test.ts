@@ -208,6 +208,22 @@ describe('Execution Types', () => {
       expect(() => buildSorobanExecutionRequest(input)).toThrow(ValidationError);
       expect(() => buildSorobanExecutionRequest(input)).toThrow('network.network');
     });
+
+    it('throws ValidationError when metadata is null or an array', () => {
+      const base = {
+        sourceAccount: 'GABC1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        contractId: 'C123...',
+        method: 'deposit',
+        network: {
+          network: 'testnet',
+          networkPassphrase: 'Test SDF Network ; September 2015',
+          rpcUrl: 'https://soroban-testnet.stellar.org'
+        }
+      };
+
+      expect(() => buildSorobanExecutionRequest({ ...base, metadata: null as any })).toThrow(ValidationError);
+      expect(() => buildSorobanExecutionRequest({ ...base, metadata: [] as any })).toThrow(ValidationError);
+    });
   });
 
   describe('executionSuccess', () => {
@@ -256,6 +272,31 @@ describe('Execution Types', () => {
 
       expect(result.ledger).toBe(12345);
       expect(result.error).toBe('Some warning');
+    });
+
+    it('preserves caller overrides for simulationResult and signedXdr', () => {
+      const request: SorobanExecutionRequest = {
+        sourceAccount: 'GABC1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        contractId: 'C123...',
+        method: 'deposit',
+        args: ['GUSER', '100'],
+        network: {
+          network: 'testnet',
+          networkPassphrase: 'Test SDF Network ; September 2015',
+          rpcUrl: 'https://soroban-testnet.stellar.org'
+        },
+        simulationResult: { status: 'success', hash: 'initial-sim' },
+        signedXdr: 'initial-signed-xdr'
+      };
+
+      const overrideSim: SimulationResult = { status: 'success', hash: 'override-sim', fee: 500n };
+      const result = executionSuccess(request, 'tx-hash-123', {
+        simulationResult: overrideSim,
+        signedXdr: 'override-signed-xdr'
+      });
+
+      expect(result.simulationResult).toEqual(overrideSim);
+      expect(result.signedXdr).toBe('override-signed-xdr');
     });
 
     it('throws ValidationError for empty transaction hash', () => {
@@ -320,6 +361,31 @@ describe('Execution Types', () => {
       expect(result.ledger).toBe(12345);
     });
 
+    it('preserves caller overrides for simulationResult and signedXdr', () => {
+      const request: SorobanExecutionRequest = {
+        sourceAccount: 'GABC1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        contractId: 'C123...',
+        method: 'deposit',
+        args: ['GUSER', '100'],
+        network: {
+          network: 'testnet',
+          networkPassphrase: 'Test SDF Network ; September 2015',
+          rpcUrl: 'https://soroban-testnet.stellar.org'
+        },
+        simulationResult: { status: 'success', hash: 'initial-sim' },
+        signedXdr: 'initial-signed-xdr'
+      };
+
+      const overrideSim: SimulationResult = { status: 'failure', error: { message: 'sim failed' } };
+      const result = executionFailed(request, 'Error', {
+        simulationResult: overrideSim,
+        signedXdr: 'override-signed-xdr'
+      });
+
+      expect(result.simulationResult).toEqual(overrideSim);
+      expect(result.signedXdr).toBe('override-signed-xdr');
+    });
+
     it('throws ValidationError for empty error message', () => {
       const request: SorobanExecutionRequest = {
         sourceAccount: 'GABC1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -377,6 +443,31 @@ describe('Execution Types', () => {
       });
 
       expect(result.ledger).toBe(12345);
+    });
+
+    it('preserves caller overrides for simulationResult and signedXdr', () => {
+      const request: SorobanExecutionRequest = {
+        sourceAccount: 'GABC1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        contractId: 'C123...',
+        method: 'deposit',
+        args: ['GUSER', '100'],
+        network: {
+          network: 'testnet',
+          networkPassphrase: 'Test SDF Network ; September 2015',
+          rpcUrl: 'https://soroban-testnet.stellar.org'
+        },
+        simulationResult: { status: 'success', hash: 'initial-sim' },
+        signedXdr: 'initial-signed-xdr'
+      };
+
+      const overrideSim: SimulationResult = { status: 'success', hash: 'override-sim' };
+      const result = executionPending(request, 'pending-tx-hash', {
+        simulationResult: overrideSim,
+        signedXdr: 'override-signed-xdr'
+      });
+
+      expect(result.simulationResult).toEqual(overrideSim);
+      expect(result.signedXdr).toBe('override-signed-xdr');
     });
   });
 

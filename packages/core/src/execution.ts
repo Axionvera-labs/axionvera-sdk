@@ -171,7 +171,10 @@ export function buildSorobanExecutionRequest(
     }
   }
 
-  if (input.metadata !== undefined && typeof input.metadata !== 'object') {
+  if (
+    input.metadata !== undefined &&
+    (typeof input.metadata !== 'object' || input.metadata === null || Array.isArray(input.metadata))
+  ) {
     throw new ValidationError('metadata must be an object when provided');
   }
 
@@ -232,19 +235,13 @@ export function executionSuccess(
     method: request.method,
     args: request.args,
     network: request.network,
+    ...(request.simulationResult !== undefined ? { simulationResult: request.simulationResult } : {}),
+    ...(request.signedXdr !== undefined ? { signedXdr: request.signedXdr } : {}),
     transactionHash: transactionHash.trim(),
     status: 'success',
     timestamp: new Date().toISOString(),
     ...overrides
   };
-
-  // Conditionally add optional fields
-  if (request.simulationResult !== undefined) {
-    (result as SorobanExecutionResult & { simulationResult: SimulationResult }).simulationResult = request.simulationResult;
-  }
-  if (request.signedXdr !== undefined) {
-    (result as SorobanExecutionResult & { signedXdr: string }).signedXdr = request.signedXdr;
-  }
 
   return result;
 }
@@ -272,19 +269,13 @@ export function executionFailed(
     method: request.method,
     args: request.args,
     network: request.network,
+    ...(request.simulationResult !== undefined ? { simulationResult: request.simulationResult } : {}),
+    ...(request.signedXdr !== undefined ? { signedXdr: request.signedXdr } : {}),
     status: 'failed',
     error: error.trim(),
     timestamp: new Date().toISOString(),
     ...overrides
   };
-
-  // Conditionally add optional fields
-  if (request.simulationResult !== undefined) {
-    (result as SorobanExecutionResult & { simulationResult: SimulationResult }).simulationResult = request.simulationResult;
-  }
-  if (request.signedXdr !== undefined) {
-    (result as SorobanExecutionResult & { signedXdr: string }).signedXdr = request.signedXdr;
-  }
 
   return result;
 }
@@ -312,19 +303,13 @@ export function executionPending(
     method: request.method,
     args: request.args,
     network: request.network,
+    ...(request.simulationResult !== undefined ? { simulationResult: request.simulationResult } : {}),
+    ...(request.signedXdr !== undefined ? { signedXdr: request.signedXdr } : {}),
     transactionHash: transactionHash.trim(),
     status: 'pending',
     timestamp: new Date().toISOString(),
     ...overrides
   };
-
-  // Conditionally add optional fields
-  if (request.simulationResult !== undefined) {
-    (result as SorobanExecutionResult & { simulationResult: SimulationResult }).simulationResult = request.simulationResult;
-  }
-  if (request.signedXdr !== undefined) {
-    (result as SorobanExecutionResult & { signedXdr: string }).signedXdr = request.signedXdr;
-  }
 
   return result;
 }

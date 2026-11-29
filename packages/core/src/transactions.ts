@@ -36,7 +36,22 @@ export function createContractCallRequest(
 }
 
 export function normalizeAmount(amount: AmountInput): bigint {
-  const normalized = typeof amount === 'bigint' ? amount : BigInt(amount);
+  let normalized: bigint;
+
+  if (typeof amount === 'bigint') {
+    normalized = amount;
+  } else if (typeof amount === 'number') {
+    if (!Number.isSafeInteger(amount)) {
+      throw new ValidationError('amount must be a safe integer');
+    }
+    normalized = BigInt(amount);
+  } else {
+    const trimmed = typeof amount === 'string' ? amount.trim() : '';
+    if (!/^-?\d+$/.test(trimmed)) {
+      throw new ValidationError('amount must be a valid integer');
+    }
+    normalized = BigInt(trimmed);
+  }
 
   if (normalized <= 0n) {
     throw new ValidationError('amount must be greater than zero');
@@ -431,7 +446,10 @@ export function validateTransactionSubmissionRequest(
     }
   }
 
-  if (input.metadata !== undefined && typeof input.metadata !== 'object') {
+  if (
+    input.metadata !== undefined &&
+    (typeof input.metadata !== 'object' || input.metadata === null || Array.isArray(input.metadata))
+  ) {
     throw new ValidationError('metadata must be an object when provided');
   }
 
