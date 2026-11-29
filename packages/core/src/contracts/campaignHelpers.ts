@@ -1,3 +1,4 @@
+import { ValidationError } from '../errors';
 import {
   type Campaign,
   type CampaignContract,
@@ -24,14 +25,13 @@ export async function getCampaignSnapshot(
   const normalizedCampaignId =
     normalizeCampaignId(campaignId);
 
-  const campaign = await contract.getCampaign(
-    normalizedCampaignId,
-  );
-
-  const availableUnusedFunds =
-    await contract.availableUnusedFunds(
-      normalizedCampaignId,
-    );
+  const [campaign, availableUnusedFunds] =
+    await Promise.all([
+      contract.getCampaign(normalizedCampaignId),
+      contract.availableUnusedFunds(
+        normalizedCampaignId,
+      ),
+    ]);
 
   return {
     campaign,
@@ -44,20 +44,26 @@ export async function getAgentRewardSummary(
   campaignId: CampaignIdInput,
   agent: string,
 ): Promise<AgentRewardSummary> {
+  if (typeof agent !== 'string' || !agent.trim()) {
+    throw new ValidationError(
+      'agent must not be empty',
+    );
+  }
+
   const normalizedCampaignId =
     normalizeCampaignId(campaignId);
 
-  const claimableReward =
-    await contract.claimableReward(
-      normalizedCampaignId,
-      agent,
-    );
-
-  const totalEarned =
-    await contract.agentTotalEarned(
-      normalizedCampaignId,
-      agent,
-    );
+  const [claimableReward, totalEarned] =
+    await Promise.all([
+      contract.claimableReward(
+        normalizedCampaignId,
+        agent,
+      ),
+      contract.agentTotalEarned(
+        normalizedCampaignId,
+        agent,
+      ),
+    ]);
 
   return {
     campaignId: normalizedCampaignId,
