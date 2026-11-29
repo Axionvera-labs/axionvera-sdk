@@ -167,4 +167,103 @@ describe('useTransactionAction', () => {
     expect(result.current.status).toBe('success');
     expect(result.current.hash).toBeNull();
   });
+
+  it('ignores stale settlement from an earlier run when a newer run is started', async () => {
+    const { result } = renderHook(() =>
+      useTransactionAction<{ status: string; hash: string }>()
+    );
+
+    let resolveFirst!: (value: { status: string; hash: string }) => void;
+    let resolveSecond!: (value: { status: string; hash: string }) => void;
+
+    const first = new Promise<{ status: string; hash: string }>((resolve) => {
+      resolveFirst = resolve;
+    });
+    const second = new Promise<{ status: string; hash: string }>((resolve) => {
+      resolveSecond = resolve;
+    });
+
+    let firstPromise!: Promise<{ status: string; hash: string }>;
+    let secondPromise!: Promise<{ status: string; hash: string }>;
+
+    act(() => {
+      firstPromise = result.current.run(() => first);
+    });
+    act(() => {
+      secondPromise = result.current.run(() => second);
+    });
+
+    await act(async () => {
+      resolveSecond({ status: 'success', hash: 'hash-second' });
+      await secondPromise;
+    });
+
+    expect(result.current.hash).toBe('hash-second');
+    expect(result.current.status).toBe('success');
+
+    // Now the older run settles — it must not overwrite the newer run's state
+    await act(async () => {
+      resolveFirst({ status: 'success', hash: 'hash-first' });
+      await expect(firstPromise).resolves.toEqual({ status: 'success', hash: 'hash-first' });
+    });
+
+    expect(result.current.hash).toBe('hash-second');
+    expect(result.current.status).toBe('success');
+  });
+
+  it('does not overwrite idle state when reset is called while a run is in flight', async () => {
+    const { result } = renderHook(() =>
+      useTransactionAction<{ status: string; hash: string }>()
+    );
+
+    let resolveAction!: (value: { status: string; hash: string }) => void;
+    const pending = new Promise<{ status: string; hash: string }>((resolve) => {
+      resolveAction = resolve;
+    });
+
+    let runPromise!: Promise<{ status: string; hash: string }>;
+    act(() => {
+      runPromise = result.current.run(() => pending);
+    });
+
+    expect(result.current.status).toBe('submitting');
+
+    act(() => {
+      result.current.reset();
+    });
+
+    expect(result.current.status).toBe('idle');
+
+    await act(async () => {
+      resolveAction({ status: 'success', hash: 'hash-late' });
+      await runPromise;
+    });
+
+    expect(result.current.status).toBe('idle');
+    expect(result.current.result).toBeNull();
+    expect(result.current.hash).toBeNull();
+  });
+
+  it('does not update state after unmount when an in-flight run settles', async () => {
+    const { result, unmount } = renderHook(() =>
+      useTransactionAction<{ status: string; hash: string }>()
+    );
+
+    let resolveAction!: (value: { status: string; hash: string }) => void;
+    const pending = new Promise<{ status: string; hash: string }>((resolve) => {
+      resolveAction = resolve;
+    });
+
+    let runPromise!: Promise<{ status: string; hash: string }>;
+    act(() => {
+      runPromise = result.current.run(() => pending);
+    });
+
+    unmount();
+
+    await act(async () => {
+      resolveAction({ status: 'success', hash: 'hash-after-unmount' });
+      await expect(runPromise).resolves.toEqual({ status: 'success', hash: 'hash-after-unmount' });
+    });
+  });
 });

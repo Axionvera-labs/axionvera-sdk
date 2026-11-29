@@ -1,8 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { TransactionTimeoutError, ValidationError } from '@axionvera/core';
+import {
+  TransactionAbortedError,
+  TransactionTimeoutError,
+  ValidationError,
+  waitForTransaction,
+} from '@axionvera/core';
 import type { TransactionResult } from '@axionvera/core';
 
 export type TransactionPollingStatus = 'idle' | 'polling' | 'success' | 'failed' | 'timeout' | 'error';
+
+export interface UseTransactionStatusOptions {
+  /** Milliseconds to wait between polls. Defaults to 1000. */
+  interval?: number;
+  /** Maximum number of polling attempts before timing out. Defaults to 30. */
+  maxAttempts?: number;
+}
 
 export interface UseTransactionStatusResult {
   status: TransactionPollingStatus;
@@ -39,21 +51,27 @@ function toError(caught: unknown): Error {
  * poll(txHash, async (hash) => await rpc.getTransaction(hash));
  * ```
  */
-export function useTransactionStatus(): UseTransactionStatusResult {
+export function useTransactionStatus(
+  options: UseTransactionStatusOptions = {}
+): UseTransactionStatusResult {
+  const interval = options.interval ?? 1000;
+  const maxAttempts = options.maxAttempts ?? 30;
+
   const [status, setStatus] = useState<TransactionPollingStatus>('idle');
   const [error, setError] = useState<Error | null>(null);
   const [result, setResult] = useState<TransactionResult | null>(null);
   const [hash, setHash] = useState<string | null>(null);
-  
+
   const abortControllerRef = useRef<AbortController | null>(null);
-  const pollingRef = useRef(false);
+  const pollIdRef = useRef(0);
+  const mountedRef = useRef(true);
 
   const reset = useCallback(() => {
+    pollIdRef.current += 1;
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
     }
-    pollingRef.current = false;
     setStatus('idle');
     setError(null);
     setResult(null);
@@ -80,81 +98,69 @@ export function useTransactionStatus(): UseTransactionStatusResult {
         return;
       }
 
+      const currentPollId = ++pollIdRef.current;
       const trimmedHash = txHash.trim();
       setHash(trimmedHash);
       setStatus('polling');
       setError(null);
       setResult(null);
-      pollingRef.current = true;
 
       const abortController = new AbortController();
       abortControllerRef.current = abortController;
 
       try {
-        // Poll with a simple delay implementation
-        const maxAttempts = 30;
-        const interval = 1000;
+        const txResult = await waitForTransaction({
+          lookup,
+          hash: trimmedHash,
+          interval,
+          maxAttempts,
+          signal: abortController.signal
+        });
 
-        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-          // Check if polling was aborted
-          if (abortController.signal.aborted || !pollingRef.current) {
-            return;
-          }
-
-          const txResult = await lookup(trimmedHash);
-
-          // Check if polling was aborted during lookup
-          if (abortController.signal.aborted || !pollingRef.current) {
-            return;
-          }
-
-          if (txResult.status === 'success' || txResult.status === 'failed') {
-            setResult(txResult);
-            setStatus(txResult.status);
-            pollingRef.current = false;
-            abortControllerRef.current = null;
-            return;
-          }
-
-          // Wait before next poll (unless this was the last attempt)
-          if (attempt < maxAttempts && pollingRef.current) {
-            await new Promise<void>((resolve) => {
-              const timeoutId = setTimeout(resolve, interval);
-              abortController.signal.addEventListener('abort', () => {
-                clearTimeout(timeoutId);
-                resolve();
-              });
-            });
-          }
+        if (!mountedRef.current || abortController.signal.aborted || pollIdRef.current !== currentPollId) {
+          return;
         }
 
-        // Max attempts reached without terminal status
-        if (pollingRef.current) {
-          setStatus('timeout');
-          setError(new TransactionTimeoutError(trimmedHash));
-          pollingRef.current = false;
+        if (txResult.status === 'success' || txResult.status === 'failed') {
+          setResult(txResult);
+          setStatus(txResult.status);
           abortControllerRef.current = null;
         }
       } catch (caught) {
-        // Only set error if we weren't aborted
-        if (!abortController.signal.aborted && pollingRef.current) {
-          const nextError = toError(caught);
-          setError(nextError);
-          setStatus('error');
-          setResult(null);
-          pollingRef.current = false;
-          abortControllerRef.current = null;
+        if (!mountedRef.current || abortController.signal.aborted || pollIdRef.current !== currentPollId) {
+          return;
         }
+
+        if (caught instanceof TransactionAbortedError) {
+          return;
+        }
+
+        abortControllerRef.current = null;
+
+        if (caught instanceof TransactionTimeoutError) {
+          setStatus('timeout');
+          setError(caught);
+          return;
+        }
+
+        const nextError = toError(caught);
+        setError(nextError);
+        setStatus('error');
+        setResult(null);
       }
     },
-    [reset]
+    [reset, interval, maxAttempts]
   );
 
   // Cleanup on unmount
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
+      pollIdRef.current += 1;
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
+        abortControllerRef.current = null;
       }
     };
   }, []);

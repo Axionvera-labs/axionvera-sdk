@@ -387,4 +387,37 @@ describe('useTransactionStatus', () => {
 
     expect(result.current.status).toBe('success');
   });
+
+  it('supports custom interval and maxAttempts options', async () => {
+    const { result } = renderHook(() =>
+      useTransactionStatus({ interval: 250, maxAttempts: 3 })
+    );
+    const lookup = vi.fn().mockResolvedValue({ hash: 'abc', status: 'pending' });
+
+    act(() => {
+      result.current.poll('abc', lookup);
+    });
+
+    // Attempt 1
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(lookup).toHaveBeenCalledTimes(1);
+    expect(result.current.status).toBe('polling');
+
+    // Attempt 2 at 250ms
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(250);
+    });
+    expect(lookup).toHaveBeenCalledTimes(2);
+    expect(result.current.status).toBe('polling');
+
+    // Attempt 3 at 250ms -> timeout
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(250);
+    });
+    expect(lookup).toHaveBeenCalledTimes(3);
+    expect(result.current.status).toBe('timeout');
+    expect(result.current.isTimeout).toBe(true);
+  });
 });

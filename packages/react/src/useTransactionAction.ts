@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export type TransactionActionStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -38,8 +38,18 @@ export function useTransactionAction<TResult = unknown>(): UseTransactionActionR
   const [error, setError] = useState<Error | null>(null);
   const [result, setResult] = useState<TResult | null>(null);
   const [hash, setHash] = useState<string | null>(null);
+  const runIdRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const reset = useCallback(() => {
+    runIdRef.current += 1;
     setStatus('idle');
     setError(null);
     setResult(null);
@@ -47,6 +57,8 @@ export function useTransactionAction<TResult = unknown>(): UseTransactionActionR
   }, []);
 
   const run = useCallback(async (action: () => Promise<TResult>): Promise<TResult> => {
+    const currentRunId = ++runIdRef.current;
+
     setStatus('submitting');
     setError(null);
     setResult(null);
@@ -54,16 +66,20 @@ export function useTransactionAction<TResult = unknown>(): UseTransactionActionR
 
     try {
       const value = await action();
-      setResult(value);
-      setHash(extractTransactionHash(value));
-      setStatus('success');
+      if (mountedRef.current && runIdRef.current === currentRunId) {
+        setResult(value);
+        setHash(extractTransactionHash(value));
+        setStatus('success');
+      }
       return value;
     } catch (caught) {
       const nextError = toError(caught);
-      setError(nextError);
-      setResult(null);
-      setHash(null);
-      setStatus('error');
+      if (mountedRef.current && runIdRef.current === currentRunId) {
+        setError(nextError);
+        setResult(null);
+        setHash(null);
+        setStatus('error');
+      }
       throw nextError;
     }
   }, []);
